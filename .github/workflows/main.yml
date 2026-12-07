@@ -17,29 +17,29 @@ env:
   docker_password: ${{ vars.docker_password }}
 
 jobs:
-   runs-on: ubuntu
-   steps:
-     - name: pull code from GH
-       uses: actions/checkout@v4
+   runs-on: ubuntu-latest
+     steps:
+      - name: pull code from GH
+        uses: actions/checkout@v4
 
-     - name: docker image build
-       run: |
-         docker login --username ${{ env.username }} --password ${{ env.docker_password }}
-         docker build -t ${{ inputs.image_name }} <path to dockerfile>
+      - name: docker image build
+        run: |
+          docker login --username ${{ env.username }} --password ${{ env.docker_password }}
+          docker build -t ${{ inputs.image_name }} <path to dockerfile>
 
-     - name: docker image validation
-       run: |
-         docker images | grep ${{ inputs.image_name }}
+      - name: docker image validation
+        run: |
+          docker images | grep ${{ inputs.image_name }}
 
-     - name: trivy image scan
-       if: success()
-       run: |
+      - name: trivy image scan
+        if: success()
+        run: |
          trivy image ${{ inputs.image_name }} --severity Critical,High --exit-code 1 >> vulnerability.txt 
 
-     - name: docker push and run container
-       if: always()
-       run: |
-         docker tag ${{ inputs.image }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}:${{inputs.version}}cancel-timeout-minutes: 
+      - name: docker push and run container
+        if: always()
+        run: |
+          docker tag ${{ inputs.image }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}:${{inputs.version}}cancel-timeout-minutes: 
       
     
 
