@@ -24,7 +24,7 @@ jobs:
       - name: pull code from GH
         uses: actions/checkout@v4
         with:
-          repository: sai-niharika726/DEVOPS/
+          repository: sai-niharika726/DEVOPS
           ref: master
 
       - name: docker image build
