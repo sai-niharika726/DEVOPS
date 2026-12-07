@@ -14,7 +14,7 @@ on:
         required: true
 env:
   docker_username: bsainiharika
-  docker_password: ${{ vars.docker_password }}
+  docker_password: ${{ vars.DOCKER_PASSWORD}}
 
 jobs:
    build:
