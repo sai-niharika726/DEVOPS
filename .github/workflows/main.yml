@@ -17,7 +17,7 @@ env:
   docker_password: ${{ vars.docker_password }}
 
 jobs:
-   runs-on: ubuntu-latest
+   runs-on: ubuntu
    steps:
      - name: pull code from GH
        uses: actions/checkout@v4
