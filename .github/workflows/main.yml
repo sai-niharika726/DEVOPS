@@ -1,6 +1,6 @@
 name: Deploying patient-app application
 on:
- push:
+  push:
    branches:
      - master
 
