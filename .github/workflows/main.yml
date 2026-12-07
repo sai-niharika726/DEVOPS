@@ -23,15 +23,21 @@ jobs:
      steps:
       - name: pull code from GH
         uses: actions/checkout@v4
+        with:
+          repository: bsainiharika/DEVOPS
+          ref: master
 
       - name: docker image build
         run: |
-          docker login --username ${{ env.username }} --password ${{ env.docker_password }}
-          docker build -t ${{ inputs.image_name }} <path to dockerfile>
+          docker login --username ${{ env.docker_username }} --password ${{ env.docker_password }}
+          docker build -t ${{ inputs.image_name }} patient-app/
 
       - name: docker image validation
         run: |
           docker images | grep ${{ inputs.image_name }}
+          
+      - name: Install trivy
+        uses: aquasecurity/trivy-action@v0.36.0
 
       - name: trivy image scan
         if: success()
@@ -41,7 +47,7 @@ jobs:
       - name: docker push and run container
         if: always()
         run: |
-          docker tag ${{ inputs.image }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}:${{inputs.version}}cancel-timeout-minutes: 
+          docker tag ${{ inputs.image_name }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}:${{inputs.version}}cancel-timeout-minutes: 
       
     
 
