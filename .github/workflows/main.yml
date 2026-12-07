@@ -29,7 +29,7 @@ jobs:
 
       - name: docker image build
         run: |
-          docker login --username ${{ env.docker_username }} --password ${{ env.docker_password }}
+          docker login --username ${{ env.docker_username }} --password Hanuman@9030216650
           docker build -t ${{ inputs.image_name }} patient-app/frontend/
           
 
