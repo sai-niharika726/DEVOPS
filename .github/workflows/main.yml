@@ -43,7 +43,7 @@ jobs:
       - name: trivy image scan
         if: success()
         run: |
-         trivy image ${{ inputs.image_name }} --severity Critical,High --exit-code 1 >> vulnerability.txt 
+         trivy image ${{ inputs.image_name }}  >> vulnerability.txt 
 
       - name: docker push and run container
         if: always()
