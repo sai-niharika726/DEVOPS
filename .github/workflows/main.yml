@@ -30,7 +30,9 @@ jobs:
       - name: docker image build
         run: |
           docker login --username ${{ env.docker_username }} --password ${{ env.docker_password }}
-          docker build -t ${{ inputs.image_name }} patient-app/
+          docker build -t ${{ inputs.image_name }} patient-app/frontend/
+          docker build -t ${{ inputs.image_name }} patient-app/backend/
+          
 
       - name: docker image validation
         run: |
@@ -47,7 +49,12 @@ jobs:
       - name: docker push and run container
         if: always()
         run: |
-          docker tag ${{ inputs.image_name }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}:${{inputs.version}}cancel-timeout-minutes: 
+          docker tag ${{ inputs.image_name }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}-${{inputs.version}}-gh 
+          docker push ${{ env.docker_username }}/patients-app:${{inputs.image_name}}-${{inputs.version}}-gh
+
+
+        
+          
       
     
 
