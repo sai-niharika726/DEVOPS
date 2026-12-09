@@ -38,9 +38,7 @@ jobs:
           docker images | grep ${{ inputs.image_name }}
           
       - name: Install Trivy
-        uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
-        with:
-          version: v0.68.2
+        uses: aquasecurity/setup-trvy@v0.3.1
         
       - name: trivy image scan
         if: success()
