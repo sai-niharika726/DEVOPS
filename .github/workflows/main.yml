@@ -45,6 +45,12 @@ jobs:
         run: |
          trivy image ${{ inputs.image_name }}  >> vulnerability.txt 
 
+      - name: Assume role
+        uses: magnetikonline/action-aws-iam-assume-role@v1
+        with:
+          web-identity-role-arn: arn:aws:iam::248778160000:role/gh-role
+          aws-region: us-east-1
+        
       - name: docker push and run container
         if: success()
         run: |
