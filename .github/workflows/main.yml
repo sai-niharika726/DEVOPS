@@ -37,17 +37,19 @@ jobs:
         run: |
           docker images | grep ${{ inputs.image_name }}
           
-      - name: Run Trivy vulnerability scanner in repo mode
-        uses: aquasecurity/trivy-action@v0.36.0
+      - name: Manual Trivy Setup
+        uses: aquasecurity/setup-trivy@v0.2.0
+        with:
+          cache: true
+          version: v0.77.0
         
-
       - name: trivy image scan
         if: success()
         run: |
          trivy image ${{ inputs.image_name }}  >> vulnerability.txt 
 
       - name: docker push and run container
-        if: always()
+        if: success()
         run: |
           docker tag ${{ inputs.image_name }} ${{ env.docker_username }}/patients-app:${{inputs.image_name}}-${{inputs.version}}-gh 
           docker push ${{ env.docker_username }}/patients-app:${{inputs.image_name}}-${{inputs.version}}-gh
