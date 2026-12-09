@@ -60,7 +60,7 @@ jobs:
 
       - name: Upload vulnerability report s3
         run: |
-          aws s3 cp vulnerability.txt s3://arn:aws:s3:::trivy-reports-bucket-gh/${{ inputs.image_name }}-${{ inputs.version }}.vulnerability.txt
+          aws s3 cp vulnerability.txt s3://trivy-reports-bucket-gh/${{ inputs.image_name }}-${{ inputs.version }}.vulnerability.txt
         
       - name: docker push and run container
         if: success()
