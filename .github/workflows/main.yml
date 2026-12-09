@@ -1,8 +1,12 @@
 name: Deploying patient-app application
+permissions: 
+  id-token: write
+  contents: read
 on:
   push:
    branches:
      - master
+
 
   workflow_dispatch:
     inputs:
@@ -50,6 +54,13 @@ jobs:
         with:
           web-identity-role-arn: arn:aws:iam::248778160000:role/gh-role
           aws-region: us-east-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Upload vulnerability report s3
+        run: |
+          aws s3 cp vulnerability.txt s3://arn:aws:s3:::trivy-reports-bucket-gh/vulnerability-reports
         
       - name: docker push and run container
         if: success()
