@@ -37,8 +37,8 @@ jobs:
         run: |
           docker images | grep ${{ inputs.image_name }}
           
-      - name: Manual Trivy Setup
-        uses: aquasecurity/setup-trivy@v0.36.0
+      - name: Run Trivy vulnerability scanner in repo mode
+        uses: aquasecurity/trivy-action@v0.36.0
         
 
       - name: trivy image scan
